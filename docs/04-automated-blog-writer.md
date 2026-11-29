@@ -693,7 +693,7 @@ Every writing call starts with the persona file, then a fixed rules block. The r
 - **FAQ.** End with `## FAQ`: 3 or 4 real questions as `###` headings, each answered in 1 to 3 sentences.
 - **Length.** 1,100 to 1,400 words including the FAQ.
 
-The prompt asks for tighter limits than the lint allows (1,100 to 1,400 words against a gate of 900 to 1,600; 4 to 10 sources against 3 to 12; each source twice against three times). Models drift. The gap means normal drift passes and only real failures need a repair.
+The prompt asks for tighter limits than the lint allows (1,100 to 1,400 words against a gate of 900 to 1,800; 4 to 10 sources against 3 to 12; each source twice against three times). Models drift. The gap means normal drift passes and only real failures need a repair.
 
 ### 6.2 The context block
 
@@ -950,7 +950,7 @@ export type LintConfig = {
 
 export const DEFAULT_LINT: Omit<LintConfig, "brand" | "author"> = {
   relatedPrefix: /^\/(for|vs|tools)\//,
-  words: { min: 900, max: 1600 },
+  words: { min: 900, max: 1800 },
   sources: { min: 3, max: 12, maxPerSource: 3 },
   maxBrandMentions: 3,
   banned: [/in today's/i, /fast-paced/i, /\bdelve/i, /game[- ]changer/i, /\bunlock\b/i, /\belevate\b/i, /\bseamless/i, /revolutioni[sz]e/i, /look no further/i, /in conclusion/i, /\btapestry\b/i, /\bembark\b/i],
@@ -1038,7 +1038,7 @@ What each rule protects against:
 
 | Rule | Threshold | Why |
 |---|---|---|
-| Word count | 900 to 1,600 | Below: thin. Above: padded, and the model starts repeating itself. |
+| Word count | 900 to 1,800 | Below: thin. Above: padded, and the model starts repeating itself. A ceiling of 1,600 threw away about half the failed runs for being 7 to 40 words over, even after a trim pass, so leave headroom above the prompt's target. |
 | Dashes | none, in title, description, blurb, source titles and body | The most recognisable machine-writing tell, and a house style rule. |
 | Raw HTML | none | The renderer drops it anyway; its presence means the model ignored the format. |
 | H1 in body | none | The page renders the title as the only H1. |
