@@ -803,11 +803,12 @@ Agent scanners (isitagentready.com is one) check whether an automated client can
 - **OAuth Protected Resource Metadata** ([RFC 9728](https://www.rfc-editor.org/rfc/rfc9728)): the root `/.well-known/oauth-protected-resource` describes the origin itself (`resource` is the site URL); each protected API gets its own path-suffixed document (`/.well-known/oauth-protected-resource/<path>`) whose `resource` is that API. Point your API's `WWW-Authenticate` challenge at the path-suffixed one, so changing the root never affects existing connectors.
 - **`/auth.md`**: plain Markdown with an H1 containing "auth.md": who the agent audience is, where to register (dynamic client registration), the supported flow, and how to send the credential.
 - **MCP Server Card** (`/.well-known/mcp/server-card.json`): `serverInfo`, the transport endpoint, capabilities and the tool list, generated from the same tool definitions the server answers `tools/list` with.
+- **ARD catalog** (`/.well-known/ai-catalog.json`, served with `Access-Control-Allow-Origin: *`): `specVersion`, a `host` (`did:web:<domain>`) and one entry per resource (server card, OpenAPI, skill) with a `urn:air:<domain>:<namespace>:<name>` identifier, a media `type`, exactly one `url`, and 2 to 5 `representativeQueries` written as real user requests.
 - **Agent Skills index** (`/.well-known/agent-skills/index.json`): one `SKILL.md` that explains how to connect and the typical tool flow, with its `sha256` digest computed from the exact bytes you serve (compute it at request time, or a test that compares the two).
 
 ### What to skip
 
-Don't publish a card for a protocol you don't speak. An A2A Agent Card promises an A2A endpoint; Web Bot Auth only matters if your own bots crawl other sites and you sign those requests; DNS-AID needs DNSSEC plus experimental SVCB records. A scanner marking these as missing is fine until you actually offer the thing they describe.
+Don't publish a card for a protocol you don't speak. An A2A Agent Card promises an A2A endpoint; Web Bot Auth only matters if your own bots crawl other sites and you sign those requests. DNS-AID is cheap (one `_index._agents` SVCB record pointing at your host with `alpn` and `port`) but only counts once the zone is DNSSEC-signed, and turning DNSSEC on means adding the DS record at your registrar exactly, or the whole domain stops resolving. A scanner marking these as missing is fine until you actually offer the thing they describe.
 
 ## Checklist
 
