@@ -540,6 +540,8 @@ Two thresholds are used:
 
 It is deliberately simple: no embeddings, no extra API. It catches near-copies, not two different angles on one subject. The Search Console "owned" check and the "don't compete with these posts" prompt handle the semantic overlap.
 
+Check every new topic and slug against the whole pipeline, not just published posts: live posts, queued topics and anything still in progress. A title-only check also misses near-duplicates that use different words for the same idea, so slug-token overlap is worth checking alongside title similarity. And keep the calendar out of anything evergreen: reject a slug, title or heading that names a specific year, in both the prompt and a hard check, so "how-to" content doesn't look dated the moment the year changes.
+
 ### 4.7 The fallback queue and model-proposed topics
 
 When there is no usable query (new site, missing secret, everything owned), the writer takes the oldest `queued` topic. When the queue is empty, one model call proposes 10:

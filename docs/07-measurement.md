@@ -34,7 +34,7 @@ Also check Core Web Vitals and the structured data reports (under Experience and
 1. **Set the date range to the last 28 days** and turn on "Compare" with the previous period.
 2. **Look at impressions first, clicks second.** A new site gets impressions weeks before it gets clicks. Rising impressions mean Google is testing your pages for more queries.
 3. **Open the Queries tab and add a filter for one page** (Pages, then click the page) to see what that page actually ranks for. It's often not what you wrote it for.
-4. **Find striking-distance queries:** average position 5 to 30 with real impressions. These are the cheapest wins. Improve the page that ranks (answer the query in a heading, add a FAQ entry, link to it from related pages), or write a post that targets it.
+4. **Find striking-distance queries:** average position 5 to 30 with real impressions. These are the cheapest wins. Rewrite the title and description in the searcher's own words, answer the query in a heading, add a FAQ entry, and link to the page from related pages. Pages just outside page 1 are the best return on this effort; don't spend it chasing a crowded term you rank 50th or lower for.
 5. **Find low-CTR queries:** high impressions, position under 10, CTR far below other queries at that position. Rewrite the title and description for that page.
 6. **Read average position with care.** It is averaged over every impression, including ones on page 5 for a single searcher. Use it for direction, not as a rank.
 7. **Exclude your brand** with a query filter ("Doesn't contain" your brand name) to see non-branded growth, which is what SEO work drives.

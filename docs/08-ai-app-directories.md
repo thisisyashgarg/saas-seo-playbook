@@ -210,6 +210,7 @@ Your tools act for a signed-in user, so you need OAuth 2.1 with the authorizatio
 - **A `/token` endpoint that accepts `application/x-www-form-urlencoded`.**
 - **Refresh-token rotation** for public clients. Return `invalid_grant` for a dead refresh token.
 - **No `client_credentials` grant.** Neither platform uses machine-to-machine auth.
+- **A scope name is a label, not a guarantee.** Before you advertise a narrow scope such as `read`, confirm the token you actually issue for it is limited the same way; a flow built for a different purpose (a full-session login, say) can silently grant more than the scope implies.
 
 ### Authorization server metadata
 

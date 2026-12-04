@@ -336,6 +336,9 @@ import { COMPARISONS, TOOLS, USE_CASES } from "@/lib/registries";
 import { listPosts } from "@/lib/blog";
 
 // Bump this when the static pages really change. Google ignores lastmod values it learns are not accurate.
+// Better: derive it per page from a real change date (e.g. the file's last git commit date, baked in at build
+// time) instead of one constant for every static page, and check your build isn't a shallow git checkout first —
+// a depth-1 clone reports the same commit date for every file, which is worse than no lastmod at all.
 const lastModified = "2026-01-15";
 export const revalidate = 300;
 
@@ -1138,7 +1141,8 @@ console.log(`${url}: ${text.length} text / ${html.length} html = ${((text.length
 | `Disallow: /dashboard` in robots.txt | Bare URLs indexed from links; noindex never seen | Allow crawling, send `X-Robots-Tag` |
 | Header rule for `/x/:path*` only | `/x` itself stays indexable | List both `/x` and `/x/:path*` |
 | Sitemap lists redirects, noindexed or 404 URLs | Search Console warnings, wasted crawl | Build it from registries, test it |
-| `lastmod` set to "now" on every request | Google learns to ignore your lastmod | Use real change dates |
+| `lastmod` set to "now" on every request | Google learns to ignore your lastmod | Use real change dates; check CI didn't do a shallow clone first |
+| Old domain only redirected in theory after a rename | A redirect rule with no DNS record behind it never runs; indexed pages become unreachable and authority doesn't pass | Confirm the old apex still resolves, then verify the redirect itself with a real request |
 | Hard-coded domain in a component | Wrong canonicals after a domain change | Import `SITE_URL` |
 | Title over 70 characters once the brand suffix is added | Cut off in results | Count the suffix; test it |
 | `generateMetadata` streamed into `<body>` unnoticed | Crawlers may miss title and canonical | Curl with a bot user agent; inject with HTMLRewriter |
