@@ -794,6 +794,21 @@ If the script can't load (blocked, or you'd rather not run it), use the plain de
 - **Keep the deep link as a fallback**, shown if the button hasn't rendered after a few seconds.
 - **Track clicks** with an analytics event (e.g. `preferred_source_clicked`) so you can see whether readers use it.
 
+## Step 11: Discovery files for agents
+
+Agent scanners (isitagentready.com is one) check whether an automated client can find your API, learn how to sign in and know what it may do, without reading your HTML. If you run an MCP server or any public API, publish these small files from the same source that defines the API, so they never drift.
+
+- **API catalog** ([RFC 9727](https://www.rfc-editor.org/rfc/rfc9727)): `/.well-known/api-catalog` returns `application/linkset+json` with one `linkset` entry per API: an `anchor` (the endpoint), `service-desc` (an OpenAPI document) and `service-doc` (the human docs page). If your only API is an MCP server, a short OpenAPI 3.1 file describing its single `POST` endpoint and its OAuth scheme is honest and enough.
+- **Link headers on the homepage** ([RFC 8288](https://www.rfc-editor.org/rfc/rfc8288)): `Link: </.well-known/api-catalog>; rel="api-catalog"`, plus `service-desc`, `service-doc` and `describedby` (pointing at `llms.txt`). Add them in your edge worker so the framework's own preload links stay untouched.
+- **OAuth Protected Resource Metadata** ([RFC 9728](https://www.rfc-editor.org/rfc/rfc9728)): the root `/.well-known/oauth-protected-resource` describes the origin itself (`resource` is the site URL); each protected API gets its own path-suffixed document (`/.well-known/oauth-protected-resource/<path>`) whose `resource` is that API. Point your API's `WWW-Authenticate` challenge at the path-suffixed one, so changing the root never affects existing connectors.
+- **`/auth.md`**: plain Markdown with an H1 containing "auth.md": who the agent audience is, where to register (dynamic client registration), the supported flow, and how to send the credential.
+- **MCP Server Card** (`/.well-known/mcp/server-card.json`): `serverInfo`, the transport endpoint, capabilities and the tool list, generated from the same tool definitions the server answers `tools/list` with.
+- **Agent Skills index** (`/.well-known/agent-skills/index.json`): one `SKILL.md` that explains how to connect and the typical tool flow, with its `sha256` digest computed from the exact bytes you serve (compute it at request time, or a test that compares the two).
+
+### What to skip
+
+Don't publish a card for a protocol you don't speak. An A2A Agent Card promises an A2A endpoint; Web Bot Auth only matters if your own bots crawl other sites and you sign those requests; DNS-AID needs DNSSEC plus experimental SVCB records. A scanner marking these as missing is fine until you actually offer the thing they describe.
+
 ## Checklist
 
 - [ ] Sign-up asks "How did you hear about us?" with a separate AI assistant option, and the breakdown is visible.
@@ -811,6 +826,7 @@ If the script can't load (blocked, or you'd rather not run it), use the plain de
 - [ ] WebMCP: the landing registers at least one tool via `document.modelContext` (fallback `navigator.modelContext`), feature-detected, a no-op where missing, unregistered on unmount, and wired to your analytics.
 - [ ] WebMCP declarative: your core form has `toolname`, `tooldescription` and `toolparamdescription` on its fields, no `toolautosubmit` on anything that costs money or quota, and agent invocations are tracked.
 - [ ] The Preferred Sources button is in the footer on every page, loaded lazily, themed to match, allowed by your CSP (checked in the production console), with the deep link as a fallback and a click event.
+- [ ] Agent discovery: `/.well-known/api-catalog` (linkset+json), homepage `Link` headers (`api-catalog`, `service-desc`, `service-doc`, `describedby`), root protected-resource metadata naming the origin with per-API path documents, `/auth.md`, an MCP Server Card and an Agent Skills index whose digest a test checks against the served file.
 
 ## Common mistakes
 
