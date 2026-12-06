@@ -4,6 +4,7 @@ Every SEO change made to the product behind this playbook, newest first: the dat
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-06 | Article markup with real dates on comparison and alternatives pages (shared with their sitemap lastmod) and Product markup with plan offers on pricing | AI discoverability audit flagged article pages without Article schema or machine-readable dates, and the pricing page without Product schema |
 | 2026-12-06 | Site audit cleanup: one copy of head metadata on edge-injected pages (removed the framework's body copies), plain `ListItem` entries in `ItemList`, outbound links moved to their final URLs, descriptions brought into 110 to 160 characters and over-long titles shortened | Duplicate titles and descriptions on 68 pages, rich-result validation errors and redirect links were the bulk of the audit errors |
 | 2026-12-05 | Sitemap `lastmod` now derived from each page's real last-change date instead of one shared constant, with a check that the build isn't working from a shallow git clone | A single stamped date (or one shared by every file on a shallow checkout) trains Google to ignore the field |
 | 2026-12-04 | AI search step 11: machine-readable discovery files for the API and MCP server (catalog, Link headers, sign-in metadata, tool description), generated from code | Agents can find the API, its sign-in and its tools without parsing HTML |
