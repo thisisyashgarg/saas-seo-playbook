@@ -1123,8 +1123,11 @@ console.log(`${url}: ${text.length} text / ${html.length} html = ${((text.length
 - [ ] Every programmatic page is a static route with a static `metadata` export.
 - [ ] Titles 70 characters or fewer with the brand suffix; descriptions 70 to 160; a test enforces it.
 - [ ] Dynamic routes checked with curl for metadata in `<head>`; HTMLRewriter (or static rendering) used where it isn't.
+- [ ] If you inject `<head>` tags at the edge, the framework's streamed copies in `<body>` are removed, so each page has exactly one title, description and canonical (crawlers read both).
 - [ ] JSON-LD rendered through one escaping helper, with the types from the table, matching visible content.
 - [ ] Rich Results Test passes on one page of each type.
+- [ ] List markup (`ItemList`) uses plain `ListItem` entries with a name and URL; a nested typed item such as `SoftwareApplication` must carry its required fields (offers or ratings) or fail validation.
+- [ ] Outbound links point at their final URL, not a redirect; re-check them when a site audit flags redirects, and treat 403 or 429 from bot-blocking sites as false positives after checking in a browser.
 - [ ] Heavy below-the-fold visuals deferred inside fixed-size boxes; indexable text never deferred.
 - [ ] Large images have 720 and 1080 width variants, `sizes`, dimensions and lazy loading; the LCP image is eager.
 - [ ] GA4 (or any heavy tag) loads after `load` plus idle, only on the production host.

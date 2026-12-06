@@ -4,6 +4,7 @@ Every SEO change made to the product behind this playbook, newest first: the dat
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-06 | Site audit cleanup: one copy of head metadata on edge-injected pages (removed the framework's body copies), plain `ListItem` entries in `ItemList`, outbound links moved to their final URLs, descriptions brought into 110 to 160 characters and over-long titles shortened | Duplicate titles and descriptions on 68 pages, rich-result validation errors and redirect links were the bulk of the audit errors |
 | 2026-12-05 | Sitemap `lastmod` now derived from each page's real last-change date instead of one shared constant, with a check that the build isn't working from a shallow git clone | A single stamped date (or one shared by every file on a shallow checkout) trains Google to ignore the field |
 | 2026-12-04 | AI search step 11: machine-readable discovery files for the API and MCP server (catalog, Link headers, sign-in metadata, tool description), generated from code | Agents can find the API, its sign-in and its tools without parsing HTML |
 | 2026-12-03 | Blog writer's duplicate check extended to the whole topic pipeline (not just published posts) and a hard gate against calendar years in slugs, titles and headings | Title-only matching against published posts let near-duplicate topics through, and a year baked into a slug makes evergreen content look stale |
